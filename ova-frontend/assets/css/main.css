@@ -1,0 +1,628 @@
+/* assets/css/main.css */
+/* Estilos globales del OVA - Orange Data Mining */
+
+/* =============================================
+   IMPORTAR FUENTE INTER
+   ============================================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* =============================================
+   VARIABLES CSS (PALETA OVA)
+   ============================================= */
+:root {
+  --ova-primary: #0d6efd;
+  --ova-primary-dark: #0a58ca;
+  --ova-success: #198754;
+  --ova-success-light: #d1e7dd;
+  --ova-warning: #ffc107;
+  --ova-danger: #dc3545;
+  --ova-gray: #6c757d;
+  --ova-gray-light: #f8f9fa;
+  --ova-gray-border: #dee2e6;
+  --ova-sidebar-width: 280px;
+  --ova-header-height: 64px;
+  --ova-font: 'Inter', sans-serif;
+  --ova-border-radius: 12px;
+  --ova-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --ova-shadow-hover: 0 4px 20px rgba(13, 110, 253, 0.15);
+}
+
+/* =============================================
+   RESET Y BASE
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: var(--ova-font);
+  font-size: 15px;
+  color: #212529;
+  background-color: #f4f6fb;
+  margin: 0;
+  padding: 0;
+}
+
+/* =============================================
+   LAYOUT PRINCIPAL CON SIDEBAR
+   ============================================= */
+.ova-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.ova-sidebar {
+  width: var(--ova-sidebar-width);
+  background: #fff;
+  border-right: 1px solid var(--ova-gray-border);
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.ova-sidebar-brand {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--ova-gray-border);
+  background: linear-gradient(135deg, var(--ova-primary), #4f9ef8);
+  color: white;
+}
+
+.ova-sidebar-brand h5 {
+  font-weight: 700;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.ova-sidebar-brand small {
+  opacity: 0.85;
+  font-size: 0.78rem;
+}
+
+.ova-sidebar-nav {
+  flex: 1;
+  padding: 16px 0;
+}
+
+.ova-sidebar-section-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ova-gray);
+  padding: 12px 24px 6px;
+}
+
+.ova-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  color: #495057;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-left: 3px solid transparent;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.ova-nav-item:hover {
+  background: #f0f4ff;
+  color: var(--ova-primary);
+  border-left-color: var(--ova-primary);
+}
+
+.ova-nav-item.active {
+  background: #e8f0fe;
+  color: var(--ova-primary);
+  border-left-color: var(--ova-primary);
+  font-weight: 600;
+}
+
+.ova-nav-item.disabled {
+  color: #adb5bd;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.ova-nav-item .badge-status {
+  margin-left: auto;
+  font-size: 0.65rem;
+  padding: 3px 7px;
+  border-radius: 20px;
+}
+
+/* Contenido principal */
+.ova-main {
+  margin-left: var(--ova-sidebar-width);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header */
+.ova-header {
+  height: var(--ova-header-height);
+  background: #fff;
+  border-bottom: 1px solid var(--ova-gray-border);
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+}
+
+.ova-header-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #212529;
+  flex: 1;
+}
+
+.ova-header-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.ova-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ova-primary), #4f9ef8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* Área de contenido de páginas */
+.ova-content {
+  flex: 1;
+  padding: 28px;
+}
+
+/* =============================================
+   TARJETAS DE COMPETENCIAS
+   ============================================= */
+.competencia-card {
+  background: #fff;
+  border-radius: var(--ova-border-radius);
+  border: 1px solid var(--ova-gray-border);
+  padding: 24px;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.competencia-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--ova-primary);
+  border-radius: 4px 0 0 4px;
+}
+
+.competencia-card:hover {
+  box-shadow: var(--ova-shadow-hover);
+  transform: translateY(-2px);
+  border-color: var(--ova-primary);
+}
+
+.competencia-card.completada::before {
+  background: var(--ova-success);
+}
+
+.competencia-card.en-progreso::before {
+  background: var(--ova-warning);
+}
+
+.competencia-card.bloqueada::before {
+  background: #dee2e6;
+}
+
+/* =============================================
+   TARJETAS DE ACTIVIDADES / ETAPAS
+   ============================================= */
+.etapa-card {
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid var(--ova-gray-border);
+  padding: 18px 20px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: all 0.2s ease;
+}
+
+.etapa-card:hover:not(.bloqueada) {
+  box-shadow: var(--ova-shadow);
+  border-color: #b6ccfe;
+}
+
+.etapa-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.etapa-icon.completada {
+  background: var(--ova-success-light);
+  color: var(--ova-success);
+}
+
+.etapa-icon.activa {
+  background: #e8f0fe;
+  color: var(--ova-primary);
+}
+
+.etapa-icon.bloqueada {
+  background: #f8f9fa;
+  color: #adb5bd;
+}
+
+/* =============================================
+   COMPONENTES DE ACTIVIDADES
+   ============================================= */
+.activity-container {
+  background: #fff;
+  border-radius: var(--ova-border-radius);
+  border: 1px solid var(--ova-gray-border);
+  padding: 32px;
+  box-shadow: var(--ova-shadow);
+}
+
+.activity-header {
+  border-bottom: 1px solid var(--ova-gray-border);
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+}
+
+.activity-tipo-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #e8f0fe;
+  color: var(--ova-primary);
+  margin-bottom: 10px;
+}
+
+/* Quiz */
+.quiz-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 2px solid var(--ova-gray-border);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #fff;
+}
+
+.quiz-option:hover {
+  border-color: var(--ova-primary);
+  background: #f0f4ff;
+}
+
+.quiz-option.seleccionada {
+  border-color: var(--ova-primary);
+  background: #e8f0fe;
+}
+
+.quiz-option.correcta {
+  border-color: var(--ova-success);
+  background: #d1e7dd;
+}
+
+.quiz-option.incorrecta {
+  border-color: var(--ova-danger);
+  background: #f8d7da;
+}
+
+/* Drag and Drop */
+.drag-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.drop-zone {
+  min-height: 160px;
+  border: 2px dashed var(--ova-gray-border);
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.2s ease;
+}
+
+.drop-zone.drag-over {
+  border-color: var(--ova-primary);
+  background: #f0f4ff;
+}
+
+.drop-zone-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  color: #495057;
+}
+
+.draggable-item {
+  display: inline-block;
+  padding: 6px 14px;
+  background: #e8f0fe;
+  color: var(--ova-primary);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin: 4px;
+  cursor: grab;
+  user-select: none;
+  transition: all 0.2s ease;
+  border: 1px solid #b6ccfe;
+}
+
+.draggable-item:hover {
+  background: var(--ova-primary);
+  color: white;
+  transform: scale(1.05);
+}
+
+.draggable-item.dragging {
+  opacity: 0.5;
+  cursor: grabbing;
+}
+
+.draggable-item.correcto {
+  background: var(--ova-success-light);
+  color: var(--ova-success);
+  border-color: #a3cfbb;
+}
+
+.draggable-item.incorrecto {
+  background: #f8d7da;
+  color: var(--ova-danger);
+  border-color: #f1aeb5;
+}
+
+/* =============================================
+   ÁRBOL DE DECISIÓN VISUAL
+   ============================================= */
+.arbol-container {
+  overflow-x: auto;
+  padding: 20px;
+  background: #f8faff;
+  border-radius: 12px;
+  border: 1px solid var(--ova-gray-border);
+}
+
+.arbol-node {
+  border-radius: 8px;
+  padding: 10px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.82rem;
+  font-weight: 600;
+  min-width: 120px;
+  border: 2px solid transparent;
+}
+
+.arbol-node:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.arbol-node.nodo-decision {
+  background: #e8f0fe;
+  color: var(--ova-primary);
+  border-color: #b6ccfe;
+}
+
+.arbol-node.nodo-hoja.clase-si {
+  background: var(--ova-success-light);
+  color: var(--ova-success);
+  border-color: #a3cfbb;
+}
+
+.arbol-node.nodo-hoja.clase-no {
+  background: #f8d7da;
+  color: var(--ova-danger);
+  border-color: #f1aeb5;
+}
+
+.arbol-node.resaltado {
+  border-color: var(--ova-warning);
+  box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.25);
+}
+
+/* =============================================
+   BARRA DE PROGRESO CUSTOM
+   ============================================= */
+.ova-progress-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--ova-gray-border);
+  overflow: hidden;
+}
+
+.ova-progress-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--ova-primary), #4f9ef8);
+  transition: width 0.5s ease;
+}
+
+.ova-progress-bar-fill.success {
+  background: linear-gradient(90deg, var(--ova-success), #28a745);
+}
+
+/* =============================================
+   PÁGINAS DE AUTH (Login / Registro)
+   ============================================= */
+.auth-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0d6efd15 0%, #f4f6fb 50%, #19875415 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 40px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.10);
+  border: 1px solid var(--ova-gray-border);
+}
+
+.auth-logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--ova-primary), #4f9ef8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.6rem;
+  margin: 0 auto 20px;
+}
+
+/* =============================================
+   UTILIDADES CUSTOM
+   ============================================= */
+.fw-semibold { font-weight: 600; }
+.text-muted-sm { color: #6c757d; font-size: 0.85rem; }
+.rounded-xl { border-radius: 12px !important; }
+.shadow-soft { box-shadow: var(--ova-shadow) !important; }
+
+/* Animación de entrada de páginas */
+.page-enter-active {
+  animation: fadeInUp 0.3s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive - ocultar sidebar en móvil */
+@media (max-width: 768px) {
+  .ova-sidebar {
+    transform: translateX(-100%);
+  }
+  .ova-sidebar.open {
+    transform: translateX(0);
+  }
+  .ova-main {
+    margin-left: 0;
+  }
+  .drag-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =============================================
+   TABLA DE PREDICCIONES (Competencia 3)
+   ============================================= */
+.prediccion-table th {
+  background: #f0f4ff;
+  color: var(--ova-primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.prediccion-row.acierto {
+  background: #d1e7dd50;
+}
+
+.prediccion-row.error {
+  background: #f8d7da50;
+}
+
+/* =============================================
+   FEEDBACK / RETROALIMENTACIÓN
+   ============================================= */
+.feedback-box {
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-top: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+
+.feedback-box.correcto {
+  background: var(--ova-success-light);
+  border: 1px solid #a3cfbb;
+  color: #0a3622;
+}
+
+.feedback-box.incorrecto {
+  background: #f8d7da;
+  border: 1px solid #f1aeb5;
+  color: #58151c;
+}
+
+.feedback-box.parcial {
+  background: #fff3cd;
+  border: 1px solid #ffda6a;
+  color: #664d03;
+}
+
+/* Botón principal OVA */
+.btn-ova {
+  background: var(--ova-primary);
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-ova:hover {
+  background: var(--ova-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+.btn-ova:active {
+  transform: translateY(0);
+}
